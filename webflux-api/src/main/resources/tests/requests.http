@@ -14,8 +14,8 @@ POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin@empresa.com",
-  "password": "senha-super-segura"
+  "email": "admin@admin.com",
+  "password": "admin"
 }
 
 ### 3. Extrair o token para uma variável (Automático)

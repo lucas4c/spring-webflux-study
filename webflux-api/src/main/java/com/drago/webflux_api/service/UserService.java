@@ -38,21 +38,30 @@ public class UserService {
             .map(this::toResponseDTO);
     }
 
-    public Mono<UserResponseDTO> save(UserRequestDTO requestDTO) {
-    User user = new User(requestDTO.name(), requestDTO.email(), passwordEncoder.encode(requestDTO.password()));
+public Mono<UserResponseDTO> save(UserRequestDTO requestDTO) {
+    User user = new User(
+        requestDTO.firstName(),
+        requestDTO.lastName(),
+        requestDTO.email(),
+        passwordEncoder.encode(requestDTO.password()),
+        requestDTO.phone()
+    );
 
     return userRepository.save(user)
         .map(savedUser -> {
             UserResponseDTO response = new UserResponseDTO(
-                savedUser.getId(), savedUser.getName(), savedUser.getEmail(), savedUser.getCreatedAt()
+                savedUser.getId(),
+                savedUser.getFirstName(),
+                savedUser.getLastName(),
+                savedUser.getEmail(),
+                savedUser.getPhone(),
+                savedUser.getCreatedAt()
             );
 
-            // Tenta converter o DTO em JSON e envia para o Kafka de forma assíncrona (fire-and-forget)
             try {
                 String eventPayload = objectMapper.writeValueAsString(response);
                 kafkaTemplate.send(KafkaConfig.USER_CREATED_TOPIC, savedUser.getEmail(), eventPayload);
             } catch (Exception e) {
-                // Em produção, isso iria para um log ou Dead Letter Queue, mas não deve travar a criação do usuário
                 System.err.println("Erro ao publicar evento no Kafka: " + e.getMessage());
             }
 
@@ -62,6 +71,6 @@ public class UserService {
 
     // Métodos auxiliares de mapeamento (Abstração limpa)
     private UserResponseDTO toResponseDTO(User user) {
-        return new UserResponseDTO(user.getId(), user.getName(), user.getEmail(), user.getCreatedAt());
+        return new UserResponseDTO(user.getId(), user.getFirstName(), user.getLastName(), user.getEmail(), user.getPhone(), user.getCreatedAt());
     }
 }
