@@ -1,7 +1,8 @@
 spring:
   application:
     name: webflux-api
-  # Adicione o bloco do Redis:
+  codec:
+    max-in-memory-size: 10MB
   data:
     redis:
       host: localhost

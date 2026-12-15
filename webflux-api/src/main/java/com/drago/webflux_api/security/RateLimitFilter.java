@@ -30,6 +30,11 @@ public class RateLimitFilter implements WebFilter {
             return chain.filter(exchange);
         }
 
+        String path = exchange.getRequest().getURI().getPath();
+        if (path.startsWith("/api/listings/") && path.endsWith("/photo")) {
+            return chain.filter(exchange);
+        }
+
         String ip = remoteAddress.getAddress().getHostAddress();
         String redisKey = "rate_limit:" + ip;
 

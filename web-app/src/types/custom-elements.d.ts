@@ -18,6 +18,27 @@ declare module 'react' {
         },
         HTMLElement
       >;
+      'listing-form': React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement> & {
+          loading?: boolean;
+          'error-message'?: string;
+        },
+        HTMLElement
+      >;
+      'listing-card': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      'listing-list': React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement> & {
+          loading?: boolean;
+        },
+        HTMLElement
+      >;
+      'listing-detail': React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement> & {
+          loading?: boolean;
+          'error-message'?: string;
+        },
+        HTMLElement
+      >;
     }
   }
 }

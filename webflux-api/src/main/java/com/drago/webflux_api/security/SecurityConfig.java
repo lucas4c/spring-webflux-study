@@ -38,6 +38,7 @@ public class SecurityConfig {
                 // Criar usuário e Login serão públicos
                 .pathMatchers(HttpMethod.POST, "/api/users").permitAll()
                 .pathMatchers("/api/auth/**").permitAll()
+                .pathMatchers(HttpMethod.GET, "/api/listings/*/photo").permitAll()
                 // Todo o resto exige token válido
                 .anyExchange().authenticated()
             )

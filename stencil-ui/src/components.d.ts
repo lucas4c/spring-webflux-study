@@ -5,11 +5,54 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ListingItem } from "./components/listing-card/listing-card";
+import { ListingItem as ListingItem1 } from "./components/listing-card/listing-card";
+import { CreateListingPayload } from "./components/listing-form/listing-form";
 import { UserLoginPayload } from "./components/user-login-form/user-login-form";
 import { UserRegisterPayload } from "./components/user-register-form/user-register-form";
+export { ListingItem } from "./components/listing-card/listing-card";
+export { ListingItem as ListingItem1 } from "./components/listing-card/listing-card";
+export { CreateListingPayload } from "./components/listing-form/listing-form";
 export { UserLoginPayload } from "./components/user-login-form/user-login-form";
 export { UserRegisterPayload } from "./components/user-register-form/user-register-form";
 export namespace Components {
+    interface ListingCard {
+        "listing": ListingItem;
+    }
+    interface ListingDetail {
+        /**
+          * @default ''
+         */
+        "errorMessage": string;
+        /**
+          * @default null
+         */
+        "listing": ListingItem1 | null;
+        /**
+          * @default false
+         */
+        "loading": boolean;
+    }
+    interface ListingForm {
+        /**
+          * @default ''
+         */
+        "errorMessage": string;
+        /**
+          * @default false
+         */
+        "loading": boolean;
+    }
+    interface ListingList {
+        /**
+          * @default []
+         */
+        "listings": ListingItem1[];
+        /**
+          * @default false
+         */
+        "loading": boolean;
+    }
     interface MyComponent {
         /**
           * The first name
@@ -49,6 +92,14 @@ export namespace Components {
         "successMessage": string;
     }
 }
+export interface ListingCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLListingCardElement;
+}
+export interface ListingFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLListingFormElement;
+}
 export interface UserLoginFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLUserLoginFormElement;
@@ -58,6 +109,52 @@ export interface UserRegisterFormCustomEvent<T> extends CustomEvent<T> {
     target: HTMLUserRegisterFormElement;
 }
 declare global {
+    interface HTMLListingCardElementEventMap {
+        "listingSelect": ListingItem;
+    }
+    interface HTMLListingCardElement extends Components.ListingCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLListingCardElementEventMap>(type: K, listener: (this: HTMLListingCardElement, ev: ListingCardCustomEvent<HTMLListingCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLListingCardElementEventMap>(type: K, listener: (this: HTMLListingCardElement, ev: ListingCardCustomEvent<HTMLListingCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLListingCardElement: {
+        prototype: HTMLListingCardElement;
+        new (): HTMLListingCardElement;
+    };
+    interface HTMLListingDetailElement extends Components.ListingDetail, HTMLStencilElement {
+    }
+    var HTMLListingDetailElement: {
+        prototype: HTMLListingDetailElement;
+        new (): HTMLListingDetailElement;
+    };
+    interface HTMLListingFormElementEventMap {
+        "listingSubmit": CreateListingPayload;
+    }
+    interface HTMLListingFormElement extends Components.ListingForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLListingFormElementEventMap>(type: K, listener: (this: HTMLListingFormElement, ev: ListingFormCustomEvent<HTMLListingFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLListingFormElementEventMap>(type: K, listener: (this: HTMLListingFormElement, ev: ListingFormCustomEvent<HTMLListingFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLListingFormElement: {
+        prototype: HTMLListingFormElement;
+        new (): HTMLListingFormElement;
+    };
+    interface HTMLListingListElement extends Components.ListingList, HTMLStencilElement {
+    }
+    var HTMLListingListElement: {
+        prototype: HTMLListingListElement;
+        new (): HTMLListingListElement;
+    };
     interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
     }
     var HTMLMyComponentElement: {
@@ -99,12 +196,55 @@ declare global {
         new (): HTMLUserRegisterFormElement;
     };
     interface HTMLElementTagNameMap {
+        "listing-card": HTMLListingCardElement;
+        "listing-detail": HTMLListingDetailElement;
+        "listing-form": HTMLListingFormElement;
+        "listing-list": HTMLListingListElement;
         "my-component": HTMLMyComponentElement;
         "user-login-form": HTMLUserLoginFormElement;
         "user-register-form": HTMLUserRegisterFormElement;
     }
 }
 declare namespace LocalJSX {
+    interface ListingCard {
+        "listing": ListingItem;
+        "onListingSelect"?: (event: ListingCardCustomEvent<ListingItem>) => void;
+    }
+    interface ListingDetail {
+        /**
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * @default null
+         */
+        "listing"?: ListingItem1 | null;
+        /**
+          * @default false
+         */
+        "loading"?: boolean;
+    }
+    interface ListingForm {
+        /**
+          * @default ''
+         */
+        "errorMessage"?: string;
+        /**
+          * @default false
+         */
+        "loading"?: boolean;
+        "onListingSubmit"?: (event: ListingFormCustomEvent<CreateListingPayload>) => void;
+    }
+    interface ListingList {
+        /**
+          * @default []
+         */
+        "listings"?: ListingItem1[];
+        /**
+          * @default false
+         */
+        "loading"?: boolean;
+    }
     interface MyComponent {
         /**
           * The first name
@@ -146,6 +286,17 @@ declare namespace LocalJSX {
         "successMessage"?: string;
     }
 
+    interface ListingDetailAttributes {
+        "loading": boolean;
+        "errorMessage": string;
+    }
+    interface ListingFormAttributes {
+        "loading": boolean;
+        "errorMessage": string;
+    }
+    interface ListingListAttributes {
+        "loading": boolean;
+    }
     interface MyComponentAttributes {
         "first": string;
         "middle": string;
@@ -162,6 +313,10 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
+        "listing-card": ListingCard;
+        "listing-detail": Omit<ListingDetail, keyof ListingDetailAttributes> & { [K in keyof ListingDetail & keyof ListingDetailAttributes]?: ListingDetail[K] } & { [K in keyof ListingDetail & keyof ListingDetailAttributes as `attr:${K}`]?: ListingDetailAttributes[K] } & { [K in keyof ListingDetail & keyof ListingDetailAttributes as `prop:${K}`]?: ListingDetail[K] };
+        "listing-form": Omit<ListingForm, keyof ListingFormAttributes> & { [K in keyof ListingForm & keyof ListingFormAttributes]?: ListingForm[K] } & { [K in keyof ListingForm & keyof ListingFormAttributes as `attr:${K}`]?: ListingFormAttributes[K] } & { [K in keyof ListingForm & keyof ListingFormAttributes as `prop:${K}`]?: ListingForm[K] };
+        "listing-list": Omit<ListingList, keyof ListingListAttributes> & { [K in keyof ListingList & keyof ListingListAttributes]?: ListingList[K] } & { [K in keyof ListingList & keyof ListingListAttributes as `attr:${K}`]?: ListingListAttributes[K] } & { [K in keyof ListingList & keyof ListingListAttributes as `prop:${K}`]?: ListingList[K] };
         "my-component": Omit<MyComponent, keyof MyComponentAttributes> & { [K in keyof MyComponent & keyof MyComponentAttributes]?: MyComponent[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `attr:${K}`]?: MyComponentAttributes[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `prop:${K}`]?: MyComponent[K] };
         "user-login-form": Omit<UserLoginForm, keyof UserLoginFormAttributes> & { [K in keyof UserLoginForm & keyof UserLoginFormAttributes]?: UserLoginForm[K] } & { [K in keyof UserLoginForm & keyof UserLoginFormAttributes as `attr:${K}`]?: UserLoginFormAttributes[K] } & { [K in keyof UserLoginForm & keyof UserLoginFormAttributes as `prop:${K}`]?: UserLoginForm[K] };
         "user-register-form": Omit<UserRegisterForm, keyof UserRegisterFormAttributes> & { [K in keyof UserRegisterForm & keyof UserRegisterFormAttributes]?: UserRegisterForm[K] } & { [K in keyof UserRegisterForm & keyof UserRegisterFormAttributes as `attr:${K}`]?: UserRegisterFormAttributes[K] } & { [K in keyof UserRegisterForm & keyof UserRegisterFormAttributes as `prop:${K}`]?: UserRegisterForm[K] };
@@ -171,6 +326,10 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "listing-card": LocalJSX.IntrinsicElements["listing-card"] & JSXBase.HTMLAttributes<HTMLListingCardElement>;
+            "listing-detail": LocalJSX.IntrinsicElements["listing-detail"] & JSXBase.HTMLAttributes<HTMLListingDetailElement>;
+            "listing-form": LocalJSX.IntrinsicElements["listing-form"] & JSXBase.HTMLAttributes<HTMLListingFormElement>;
+            "listing-list": LocalJSX.IntrinsicElements["listing-list"] & JSXBase.HTMLAttributes<HTMLListingListElement>;
             "my-component": LocalJSX.IntrinsicElements["my-component"] & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
             "user-login-form": LocalJSX.IntrinsicElements["user-login-form"] & JSXBase.HTMLAttributes<HTMLUserLoginFormElement>;
             "user-register-form": LocalJSX.IntrinsicElements["user-register-form"] & JSXBase.HTMLAttributes<HTMLUserRegisterFormElement>;
